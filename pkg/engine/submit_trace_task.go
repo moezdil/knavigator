@@ -343,7 +343,7 @@ func (task *SubmitTraceTask) Exec(ctx context.Context) error {
 		jobs = generateTrace(task.Classes, task.Seed)
 	}
 	digest := traceDigest(jobs)
-	log.Infof("%s: submitting %d jobs of trace %s at %gx speed", task.ID(), len(jobs), digest, task.Speedup)
+	log.InfoS("Submitting trace", "taskID", task.ID(), "jobs", len(jobs), "digest", digest, "speedup", task.Speedup)
 
 	subCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
@@ -375,7 +375,7 @@ func (task *SubmitTraceTask) Exec(ctx context.Context) error {
 			}
 		}(job.ID, params)
 		if (i+1)%100 == 0 {
-			log.Infof("%s: dispatched %d/%d jobs", task.ID(), i+1, len(jobs))
+			log.InfoS("Dispatched trace jobs", "taskID", task.ID(), "dispatched", i+1, "jobs", len(jobs))
 		}
 	}
 	wg.Wait()
