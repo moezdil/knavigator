@@ -253,7 +253,7 @@ func (r *Recorder) PushTo(ctx context.Context, url, run string, interval time.Du
 // its last numbers as live. The run's context may already be canceled, so the push gets its own.
 func (r *Recorder) Abort() {
 	if err := r.eventLog.close(); err != nil {
-		log.Warningf("Results: %v", err)
+		log.ErrorS(err, "Results: cannot finish events.jsonl")
 	}
 	if r.pusher == nil {
 		return
@@ -547,7 +547,7 @@ func (r *Recorder) Finish(ctx context.Context, dir string, timeout time.Duration
 	// events.jsonl stops before the other files are written. Its error does not lose the run.
 	eventLogErr := r.eventLog.close()
 	if eventLogErr != nil {
-		log.Warningf("Results: %v", eventLogErr)
+		log.ErrorS(eventLogErr, "Results: cannot finish events.jsonl")
 	}
 	m, err := r.manifest(ctx, dir, nodeList, nodes, harness, imagesOf(imagePods), speedup, bsldFloor)
 	if err != nil {
